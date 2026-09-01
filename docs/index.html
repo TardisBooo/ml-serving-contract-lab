@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A hands-on course and runnable lab for making ML serving contracts testable before the model arrives." />
+  <meta name="theme-color" content="#f7faf5" />
+  <link rel="stylesheet" href="style.css" />
+  <title>ML Serving Contract Lab | A hands-on inference systems course</title>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="#top" aria-label="ML Serving Contract Lab home">
+      <span class="brand-mark">ML</span>
+      <span>Serving Contract Lab</span>
+    </a>
+    <nav class="nav" aria-label="Course navigation">
+      <a href="#curriculum">Curriculum</a>
+      <a href="#contract">Contract</a>
+      <a href="#run">Run locally</a>
+      <a class="nav-button" href="https://github.com/TardisBooo/ml-serving-contract-lab" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Hands-on course · runnable lab</p>
+        <h1>Make inference contracts <em>testable</em> before the model arrives.</h1>
+        <p class="hero-lede">Learn the serving boundary as an engineering surface: request shape, streaming behavior, failure modes, observability, and benchmark discipline.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#run">Start locally <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#curriculum">See the course path <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="proof-line" aria-label="Lab properties">
+          <span>OpenAI-shaped API</span>
+          <span>SSE streaming</span>
+          <span>Deterministic fixture</span>
+        </div>
+      </div>
+
+      <div class="contract-card" aria-label="Serving contract preview">
+        <div class="card-bar">
+          <span>request contract / v1</span>
+          <span class="card-status">ready to run</span>
+        </div>
+        <pre><code>POST /v1/chat/completions
+
+{
+  "model": "fixture-1",
+  "messages": [
+    { "role": "user", "content": "Explain TTFT." }
+  ],
+  "stream": true
+}</code></pre>
+        <div class="contract-result">
+          <span><i></i> stream opened</span>
+          <strong>200</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="curriculum">
+      <div class="section-intro">
+        <p class="section-label">Course path</p>
+        <h2>Four lessons.<br /><em>One repeatable loop.</em></h2>
+        <p>The lab keeps the engine deliberately deterministic so that interface behavior can be tested, measured, and swapped independently from model quality.</p>
+      </div>
+      <div class="module-list">
+        <article class="module-row">
+          <span class="module-index">01</span>
+          <div><h3>Request contracts</h3><p>Define the shape of chat requests and responses before a client depends on them.</p></div>
+          <span class="module-output">schema</span>
+        </article>
+        <article class="module-row">
+          <span class="module-index">02</span>
+          <div><h3>Streaming behavior</h3><p>Exercise server-sent events, chunk boundaries, completion signals, and client handling.</p></div>
+          <span class="module-output">SSE</span>
+        </article>
+        <article class="module-row">
+          <span class="module-index">03</span>
+          <div><h3>Limits and auth</h3><p>Make request limits and bearer authentication explicit failure paths in the contract.</p></div>
+          <span class="module-output">failure modes</span>
+        </article>
+        <article class="module-row">
+          <span class="module-index">04</span>
+          <div><h3>Metrics and benchmarks</h3><p>Record latency, errors, and throughput without collapsing TTFT, TPOT, GPU use, and quality into one number.</p></div>
+          <span class="module-output">evidence</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contract-section shell" id="contract">
+      <div class="section-intro compact">
+        <p class="section-label">The serving boundary</p>
+        <h2>Measure the interface<br /><em>before the engine.</em></h2>
+        <p>Start with a known fixture, then connect a real vLLM or TensorRT-LLM adapter behind the same contract. The experiment stays legible.</p>
+      </div>
+      <div class="evidence-layout">
+        <figure class="evidence-figure">
+          <img src="assets/api-docs.png" alt="FastAPI documentation for the ML Serving Contract Lab showing an executed chat completion request and 200 response" />
+          <figcaption>Actual API docs capture · request executed against the local fixture</figcaption>
+        </figure>
+        <div class="boundary-notes">
+          <div class="note"><span class="note-mark">01</span><div><h3>Keep the contract stable</h3><p>Clients can be developed and tested before the production model is available.</p></div></div>
+          <div class="note"><span class="note-mark">02</span><div><h3>Keep claims separate</h3><p>API correctness is not model quality, GPU throughput, or a production capacity guarantee.</p></div></div>
+          <div class="note"><span class="note-mark">03</span><div><h3>Keep evidence close</h3><p>Run the benchmark with its environment so future changes remain comparable.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="run-section shell" id="run">
+      <div class="run-card">
+        <div class="run-copy">
+          <p class="section-label">Start here</p>
+          <h2>Run the fixture.<br /><em>Inspect the boundary.</em></h2>
+          <p>Everything needed for the first experiment is in the repository: FastAPI service, tests, benchmark harness, Dockerfile, and MIT license.</p>
+          <a class="button button-primary" href="https://github.com/TardisBooo/ml-serving-contract-lab" target="_blank" rel="noreferrer">Read the source <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="command-card">
+          <p>terminal</p>
+          <pre><code>python -m venv .venv
+pip install -e '.[dev]'
+uvicorn app:app --reload --port 8010
+
+curl http://127.0.0.1:8010/healthz</code></pre>
+          <div class="command-note"><span>Default engine</span><strong>deterministic-fixture</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span>ML Serving Contract Lab · inference systems education</span>
+    <span><a href="https://github.com/TardisBooo/ml-serving-contract-lab" target="_blank" rel="noreferrer">GitHub ↗</a><i>·</i><a href="https://tardisbooo.github.io/portfolio/" target="_blank" rel="noreferrer">Portfolio ↗</a></span>
+  </footer>
+</body>
+</html>

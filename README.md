@@ -9,6 +9,11 @@ The default engine is deterministic. It is deliberately **not** a claim about
 model quality or GPU throughput. A real vLLM/TensorRT-LLM adapter can implement
 the same contract later.
 
+## Course home
+
+Start with the [course homepage](docs/index.html) for the learning path,
+serving boundary, and local run loop.
+
 ## Run
 
 ```bash
